@@ -4,8 +4,21 @@ import { useRef } from "react";
 
 // "Share QR code": opens a dialog with one QR code that works for any phone (the /get/<slug>
 // link picks the App Store or Google Play by device). Made for showing your screen to a friend.
+// A web-only product passes its website instead, with its own title and note.
 
-export function ShareQrButton({ name, url, qrSvg }: { name: string; url: string; qrSvg: string }) {
+export function ShareQrButton({
+  name,
+  url,
+  qrSvg,
+  title = "Scan to get the app",
+  note = "Opens the App Store on iPhone and Google Play on Android.",
+}: {
+  name: string;
+  url: string;
+  qrSvg: string;
+  title?: string; // heading in the dialog
+  note?: string; // line under the code
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
@@ -27,7 +40,7 @@ export function ShareQrButton({ name, url, qrSvg }: { name: string; url: string;
         className="m-auto w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-line bg-surface p-0 text-ink shadow-raise backdrop:bg-ink/40"
       >
         <div className="flex flex-col items-center p-6 text-center">
-          <p className="text-lg font-semibold tracking-tight">Scan to get the app</p>
+          <p className="text-lg font-semibold tracking-tight">{title}</p>
           <p className="mt-1 text-sm text-ink-2">{name}</p>
           <div
             className="mt-4 aspect-square w-full max-w-64 rounded-xl border border-line bg-white p-2 [&>svg]:h-full [&>svg]:w-full"
@@ -35,7 +48,7 @@ export function ShareQrButton({ name, url, qrSvg }: { name: string; url: string;
             aria-label={`QR code for ${url}`}
             dangerouslySetInnerHTML={{ __html: qrSvg }}
           />
-          <p className="mt-3 text-sm text-ink-2">Opens the App Store on iPhone and Google Play on Android.</p>
+          <p className="mt-3 text-sm text-ink-2">{note}</p>
           <button
             type="button"
             onClick={() => dialog.current?.close()}
