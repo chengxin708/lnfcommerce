@@ -36,11 +36,18 @@ export type Listing = {
   subtitle: string; // one line under the name
   price: string; // e.g. "Free · In-App Purchases"
   facts: { label: string; value: string; note?: string }[]; // the strip under the header
-  screenshots: { src: string; alt: string }[]; // portrait phone shots under /public, all the same size
+  screenshots: { src: string; alt: string }[]; // shots under /public, all the same size (portrait or landscape)
   screenshotSize: { width: number; height: number };
   intro: string[]; // opening paragraphs of the description
   sections: { title: string; points: string[] }[];
   information: { label: string; value: string }[];
+  // Stores the product is headed for but has no public listing in yet: shown as a greyed-out
+  // "Coming soon" slot. Remove the store from here when its link goes into `links`.
+  comingSoon?: ("appStore" | "googlePlay")[];
+  // One sentence after the privacy line about accounts, e.g. "You do not need an account to use it."
+  account?: string;
+  // schema.org applicationCategory; defaults to GameApplication for games, UtilitiesApplication for apps.
+  schemaCategory?: string;
 };
 
 export const products: Product[] = [
@@ -57,6 +64,78 @@ export const products: Product[] = [
     links: {},
     website: "https://www.myscreensizecalculator.com",
     privacyUrl: "https://www.myscreensizecalculator.com/privacy",
+    listing: {
+      subtitle: "The right TV or monitor size for where you sit",
+      price: "Free · Website, no download",
+      account: "You do not need an account to use it.",
+      facts: [
+        { label: "Platform", value: "Web", note: "Any browser" },
+        { label: "Prices", value: "3×", note: "Checked a day" },
+        { label: "Stores", value: "5", note: "Amazon, Best Buy and more" },
+        { label: "Languages", value: "2", note: "English, Chinese" },
+        { label: "Account", value: "None", note: "No sign-in" },
+      ],
+      screenshotSize: { width: 485, height: 992 },
+      screenshots: [
+        { src: "/products/my-screen-size-calculator/01-tv-size.webp", alt: "Set how far you sit and see the TV size that fits, drawn to scale" },
+        { src: "/products/my-screen-size-calculator/02-tv-picks.webp", alt: "TVs worth buying at that size, with a score and today's lowest price" },
+        { src: "/products/my-screen-size-calculator/03-tv-detail.webp", alt: "One TV checked against your distance, your stand or wall, and what you watch" },
+        { src: "/products/my-screen-size-calculator/04-monitor-size.webp", alt: "Set your desk distance and see how sharp a monitor needs to be" },
+        { src: "/products/my-screen-size-calculator/05-monitor-picks.webp", alt: "Monitors ranked for your desk, from Top to Value and Saver" },
+      ],
+      intro: [
+        "How big a TV should you buy for your couch? Which monitor will look sharp from your chair?",
+        "My Screen Size Calculator answers both. Set how far you sit and it works out the right size from the viewing angles cinemas are built to, then shows the models worth buying at that size, with today's prices.",
+      ],
+      sections: [
+        {
+          title: "The right TV size for your room",
+          points: [
+            "Set your viewing distance in feet, meters or steps and see the size drawn to scale on your wall or stand.",
+            "Sizes follow the SMPTE (30°) and THX (36°) viewing angles used for cinemas.",
+          ],
+        },
+        {
+          title: "Which TV to buy",
+          points: [
+            "TVs at your size in three tiers: OLED and RGB Mini-LED, Mini-LED, and regular 4K.",
+            "Pick what you watch most, like movies at night or daytime in a bright room, and the list re-sorts.",
+            "Each model has a score and its lowest price today, with the other sizes of the same TV.",
+          ],
+        },
+        {
+          title: "Before you buy",
+          points: [
+            "Checks whether the TV's feet fit your stand and what a wall mount needs.",
+            "Price history and prices by store, so you can see whether today's price is a good one.",
+          ],
+        },
+        {
+          title: "Monitors for your desk",
+          points: [
+            "Set how far your eyes are from the screen and see the pixel density (PPI) it needs to look sharp.",
+            "Monitors ranked for what you do: a bit of everything, fast games, story games and movies, work and coding, or photo and video.",
+            "Each model is marked Sharp, Fine or Soft for your distance, with a check that a monitor arm can hold it.",
+          ],
+        },
+        {
+          title: "Good to know",
+          points: [
+            "Prices come from Amazon, Best Buy, the maker's own store, Walmart and P.C. Richard, checked three times a day.",
+            "Some store links are affiliate links. The ranking is never paid for.",
+            "In English and Chinese, free, with no account.",
+          ],
+        },
+      ],
+      information: [
+        { label: "Provider", value: "LNF COMMERCE INC" },
+        { label: "Category", value: "Shopping, Reference" },
+        { label: "Compatibility", value: "Any modern web browser, on phone or computer" },
+        { label: "Languages", value: "English, Chinese" },
+        { label: "Price", value: "Free" },
+        { label: "Account", value: "None needed" },
+      ],
+    },
   },
   {
     slug: "little-field-guide",
@@ -80,6 +159,8 @@ export const products: Product[] = [
     listing: {
       subtitle: "Real-size comparison and a parade for your TV",
       price: "Free · Offers In-App Purchases",
+      account: "You do not need an account to use it.",
+      schemaCategory: "EducationalApplication",
       facts: [
         { label: "Age", value: "4+", note: "Years old" },
         { label: "Category", value: "Education", note: "Reference" },
@@ -184,14 +265,117 @@ export const products: Product[] = [
     tagline: "Run your shop from your phone.",
     description:
       "BreezeBiz is the app for one-person shops: nail techs, home chefs, resellers, repair pros and other small businesses. Each shop gets its own page at one link, where customers book appointments, order products or the weekly menu, and message the owner. From their phone, owners write up bills and text them to customers, mark them paid by Zelle, Venmo or cash, keep one calendar, and see simple reports for tax time. A built-in shop assistant drafts bookings and bills from a typed or spoken request. In English and Chinese. Free to start, no card needed.",
-    status: "live", // web app is live; Play and App Store listings are not public yet
-    links: {},
+    status: "live", // web app and Google Play are live; the App Store listing is not public yet
+    links: {
+      googlePlay: "https://play.google.com/store/apps/details?id=app.breezebiz.provider",
+    },
     packageName: "app.breezebiz.provider",
     website: "https://breezebiz.app",
     privacyUrl: "https://breezebiz.app/privacy",
     termsUrl: "https://breezebiz.app/terms",
     deleteAccountUrl: "https://breezebiz.app/delete-account",
     supportEmail: "support@breezebiz.app",
+    listing: {
+      subtitle: "Get booked. Get paid. Get back to work.",
+      price: "Free to start · BreezeBiz Pro subscription",
+      comingSoon: ["appStore"],
+      schemaCategory: "BusinessApplication",
+      facts: [
+        { label: "Rating", value: "3+", note: "Users interact" },
+        { label: "Category", value: "Business", note: "Small shops" },
+        { label: "Languages", value: "2", note: "English, Chinese" },
+        { label: "Ads", value: "None", note: "No ads" },
+        { label: "Pro", value: "30 days", note: "Free for new shops" },
+      ],
+      screenshotSize: { width: 660, height: 1173 },
+      screenshots: [
+        { src: "/products/breezebiz/01-today.webp", alt: "Your whole day, one screen: today's bookings, money in and what's still unpaid" },
+        { src: "/products/breezebiz/02-new-bill.webp", alt: "Ring up a sale in seconds: tap services from your menu, tips built in" },
+        { src: "/products/breezebiz/03-assistant.webp", alt: "Just tell your assistant: it drafts bookings and bills, you approve each one" },
+        { src: "/products/breezebiz/04-bookings.webp", alt: "Every booking in one place: phone calls, walk-ins and online bookings" },
+        { src: "/products/breezebiz/05-customer.webp", alt: "Remember every regular: visits, notes and how they like it" },
+        { src: "/products/breezebiz/06-receipt.webp", alt: "Clean receipts they can keep, shared by text, link or image" },
+        { src: "/products/breezebiz/07-shop-page.webp", alt: "A shop page that takes bookings, with your services, hours and a Book button" },
+        { src: "/products/breezebiz/08-my-shop.webp", alt: "Your business card, always on you: show the QR code or send the link" },
+      ],
+      intro: [
+        "BreezeBiz is the app for one-person shops: nail techs and salons, home chefs, resellers, repair pros, cleaners and other small businesses.",
+        "Take bookings, sell your goods or your weekly menu, send bills and keep your books, all from your phone. Your customers book and order from your shop page without downloading anything.",
+      ],
+      sections: [
+        {
+          title: "Your own shop page",
+          points: [
+            "Your services, products or weekly menu, with photos and prices, at one link.",
+            "Customers book and order right there, with no app to install.",
+            "Add a second language and your page is translated for you.",
+          ],
+        },
+        {
+          title: "Bookings without the back-and-forth",
+          points: [
+            "Customers pick an open time themselves; phone bookings go on the same calendar.",
+            "See your day at a glance, with how long each visit takes.",
+            "Block off a day you're out in one tap.",
+          ],
+        },
+        {
+          title: "Sell goods and home cooking",
+          points: [
+            "Products with sizes, colors and stock, with checkout for shipping or pickup.",
+            "A weekly menu with a pickup day, an order cutoff and dish counts that stop selling when they're gone.",
+          ],
+        },
+        {
+          title: "Bills and payments in seconds",
+          points: [
+            "Tap items from your price list or type in anything else. Tips are built in.",
+            "Text the bill with your Zelle, Venmo or cash details, then mark it paid in one tap or leave it open.",
+            "Snap a photo of a handwritten order and BreezeBiz types it in.",
+          ],
+        },
+        {
+          title: "Remember every regular",
+          points: [
+            "Your customer list builds itself from your bills and bookings.",
+            "Visit history, total spent and what they still owe, with private notes and photos of past work.",
+            "One message thread per customer, next to their orders. You can block anyone.",
+          ],
+        },
+        {
+          title: "Your shop assistant",
+          points: [
+            "Type or hold to talk, and it drafts the booking, bill or note for you to confirm.",
+            "Snap your price list and it sets up your menu.",
+            "50 requests a month on the free plan.",
+          ],
+        },
+        {
+          title: "Money and reports",
+          points: [
+            "Today's total, unpaid bills and tips at a glance.",
+            "Log expenses next to your sales and export your books to CSV any time.",
+            "On a foldable or tablet, your list and the details sit side by side.",
+          ],
+        },
+        {
+          title: "Good to know",
+          points: [
+            "No ads, and your data is never sold.",
+            "Getting found on Google, staff logins and quote requests with deposits are part of BreezeBiz Pro. New shops get Pro free for 30 days.",
+            "Use it in the app on Android or in your browser at breezebiz.app. The iPhone app is coming soon.",
+          ],
+        },
+      ],
+      information: [
+        { label: "Provider", value: "LNF COMMERCE INC" },
+        { label: "Category", value: "Business" },
+        { label: "Compatibility", value: "Android · Web browser · iPhone coming soon" },
+        { label: "Languages", value: "English, Chinese" },
+        { label: "Content rating", value: "3+ (Users Interact)" },
+        { label: "Price", value: "Free; BreezeBiz Pro is a subscription" },
+      ],
+    },
   },
   {
     slug: "qbouncy-kingdom",
@@ -199,14 +383,71 @@ export const products: Product[] = [
     added: "2026-10-13",
     name: "QBouncy Kingdom",
     kind: "game",
-    tagline: "Link jellies and wake up the kingdom.",
+    tagline: "Link fruits and win the kingdom back from the Gray Fog.",
     description:
-      "QBouncy Kingdom is a link-and-match puzzle game. Draw a line through three or more jellies of the same color, in any of eight directions, to pop them. Long chains turn into special jellies that clear rows, blast areas or change colors. Beat the bosses of the Gray Fog across 100 levels in five worlds. Free to play, no account needed, and it works offline.",
+      "QBouncy Kingdom is a link-and-match puzzle game. Draw a line through three or more fruits of the same kind, in any of eight directions, to pop them. Long chains earn power-ups, and gray fog tiles stand in your way. Win the kingdom back from the Fog King across 100 levels in five worlds. Free to play, no account needed, and it works offline.",
     status: "live",
     links: {
       googlePlay: "https://play.google.com/store/apps/details?id=com.lnfcommerce.qkingdom",
     },
     packageName: "com.lnfcommerce.qkingdom",
+    listing: {
+      subtitle: "Link 3+ fruits to pop them",
+      price: "Free · Contains ads",
+      account: "You do not need an account to play.",
+      schemaCategory: "GameApplication",
+      facts: [
+        { label: "Rating", value: "E", note: "Everyone" },
+        { label: "Category", value: "Puzzle", note: "Match 3" },
+        { label: "Levels", value: "100", note: "In 5 worlds" },
+        { label: "Purchases", value: "None", note: "100% free" },
+        { label: "Account", value: "None", note: "Plays offline" },
+      ],
+      screenshotSize: { width: 438, height: 779 },
+      screenshots: [
+        { src: "/products/qbouncy-kingdom/01-title.webp", alt: "The QBouncy Kingdom title screen with the fruit friends" },
+        { src: "/products/qbouncy-kingdom/02-link.webp", alt: "Linking a line of strawberries across the board" },
+        { src: "/products/qbouncy-kingdom/03-map.webp", alt: "The world map with the first ten levels" },
+        { src: "/products/qbouncy-kingdom/04-board.webp", alt: "A full board of fruit with power-ups below" },
+        { src: "/products/qbouncy-kingdom/05-fog-king.webp", alt: "The Fog King claims the kingdom for the gray fog" },
+      ],
+      intro: [
+        "The Fog King has covered the kingdom in gray fog. Link fruits to pop them, clear the fog and win the kingdom back.",
+        "Draw a line through three or more matching fruits in any of eight directions. The longer the chain, the bigger the pop.",
+      ],
+      sections: [
+        {
+          title: "How to play",
+          points: [
+            "Link 3 or more of the same fruit, up, down, sideways or diagonally.",
+            "Long chains earn power-ups that clear more of the board.",
+            "Gray fog tiles block the way until you clear them.",
+          ],
+        },
+        {
+          title: "Five worlds, 100 levels",
+          points: [
+            "Frosting Meadow, Bubble Swamp, Ice Cream Peaks, Chocolate Factory and Gray Fog Castle.",
+            "Meet Orangey, Sunny, Blu and Minty on the way, and stand up to the Fog King.",
+          ],
+        },
+        {
+          title: "Good to know",
+          points: [
+            "100% free, with no in-app purchases. The game shows ads.",
+            "No account and no sign-in. It plays offline.",
+          ],
+        },
+      ],
+      information: [
+        { label: "Provider", value: "LNF COMMERCE INC" },
+        { label: "Category", value: "Puzzle" },
+        { label: "Compatibility", value: "Android 7.0 or later" },
+        { label: "Content rating", value: "Everyone" },
+        { label: "Price", value: "Free" },
+        { label: "In-app purchases", value: "None" },
+      ],
+    },
   },
   {
     slug: "timber-siege",
@@ -227,6 +468,73 @@ export const products: Product[] = [
       "Online co-op: while you play with friends, a room code, your hero choice and the live game state are relayed through our game server.",
       "Optional save code: if you create one, your game progress is stored on our server under that code so you can restore it on another device.",
     ],
+    listing: {
+      subtitle: "Chop by day, build towers, survive the night",
+      price: "Free · Contains ads",
+      comingSoon: ["appStore"],
+      account: "You do not need an account to play.",
+      schemaCategory: "GameApplication",
+      facts: [
+        { label: "Rating", value: "E10+", note: "Everyone 10+" },
+        { label: "Category", value: "Strategy", note: "Tower defense" },
+        { label: "Heroes", value: "6", note: "Each with a skill" },
+        { label: "Levels", value: "10", note: "Plus endless mode" },
+        { label: "Co-op", value: "Online", note: "Join by room code" },
+      ],
+      screenshotSize: { width: 1043, height: 587 },
+      screenshots: [
+        { src: "/products/timber-siege/01-survive-the-night.webp", alt: "Survive the night: towers hold off a wave of beasts" },
+        { src: "/products/timber-siege/02-chop-by-day.webp", alt: "Chop by day: gathering wood for the night ahead" },
+        { src: "/products/timber-siege/03-build-your-base.webp", alt: "Build your base: placing towers around the lodge" },
+        { src: "/products/timber-siege/04-beast-king.webp", alt: "Defeat the Beast King" },
+        { src: "/products/timber-siege/05-hero-skills.webp", alt: "Unleash hero skills" },
+        { src: "/products/timber-siege/06-power-up.webp", alt: "Pick a power-up at dawn" },
+        { src: "/products/timber-siege/07-heroes.webp", alt: "Six cute heroes to choose from" },
+      ],
+      intro: [
+        "By day, chop wood and build. By night, hold your lodge against waves of beasts until the sun comes up.",
+        "Timber Siege mixes tower defense with action: place towers, fix your fence and fight alongside them with your hero, alone or with friends in online co-op.",
+      ],
+      sections: [
+        {
+          title: "Day and night",
+          points: [
+            "Gather wood by day, then build towers and walls before dark.",
+            "Survive each night's wave, then pick a power-up at dawn.",
+            "Take on the Beast King boss.",
+          ],
+        },
+        {
+          title: "Six heroes",
+          points: [
+            "Shiba Lumberjack, Astro Cat, Chef Panda, Coder Penguin, Dino Kid and Hamster Knight, each with a hero skill.",
+            "Simple one-finger drag controls, in a felt-toy art style.",
+          ],
+        },
+        {
+          title: "Ways to play",
+          points: [
+            "10 levels, an endless mode, and a daily challenge with a leaderboard.",
+            "Online co-op: share a room code and defend the lodge together.",
+          ],
+        },
+        {
+          title: "Good to know",
+          points: [
+            "Free to play. Ads show now and then between levels, and some rewards come from ads you choose to watch.",
+            "No account needed. An optional save code moves your progress to another device.",
+          ],
+        },
+      ],
+      information: [
+        { label: "Provider", value: "LNF COMMERCE INC" },
+        { label: "Category", value: "Strategy" },
+        { label: "Compatibility", value: "Android · iPhone coming soon" },
+        { label: "Content rating", value: "Everyone 10+ (Fantasy Violence, Users Interact)" },
+        { label: "Price", value: "Free" },
+        { label: "Ads", value: "Yes, including optional rewarded ads" },
+      ],
+    },
   },
   {
     slug: "tables-set",
@@ -236,9 +544,11 @@ export const products: Product[] = [
     kind: "game",
     tagline: "Play Mahjong and Hold'em together—no tiles or chips needed.",
     description:
-      "Table's Set turns your phones into a full set of tiles, cards and play-for-fun chips when friends gather around a table. Host a 4-player Mahjong match or a 2-to-9-player Texas Hold'em table, let everyone scan a QR code or enter a 4-digit room code to take their seat in the browser, and optionally place a tablet or TV in the middle as a shared table screen. Includes solo practice with computer players, a built-in hand and tenpai guide, spoken tile calls, optional peer-to-peer voice chat, and an offline scorekeeper for physical Mahjong sets. In English and Chinese. Free to play, with virtual chips that have no cash value.",
+      "Table's Set turns your phones into a full set of tiles, cards and play-for-fun chips when friends gather around a table. Host a 4-player Mahjong match or a 2-to-9-player Texas Hold'em table, let everyone scan a QR code or enter a 4-character room code to take their seat in the browser, and optionally place a tablet or TV in the middle as a shared table screen. Includes solo practice with computer players, a built-in hand and tenpai guide, spoken tile calls, optional peer-to-peer voice chat, and an offline scorekeeper for physical Mahjong sets. In English and Chinese. Free to play, with virtual chips that have no cash value.",
     status: "live",
-    links: {},
+    links: {
+      googlePlay: "https://play.google.com/store/apps/details?id=com.lnfcommerce.tablesset",
+    },
     packageName: "com.lnfcommerce.tablesset",
     website: "https://tablesset.lnfcommerce.com",
     extraData: [
@@ -246,6 +556,67 @@ export const products: Product[] = [
       "Optional account: you can play as a guest, or sign in with email, Google or Apple to keep your display name and saved player nicknames across devices. You can delete your account at any time inside the app (Account → Delete Account).",
       "Optional voice chat: if you join table voice chat, audio streams peer-to-peer between players in the room over WebRTC and is not recorded or stored by us.",
     ],
+    listing: {
+      subtitle: "Mahjong and Hold'em around one table",
+      price: "Free · No purchases",
+      comingSoon: ["appStore"],
+      schemaCategory: "GameApplication",
+      facts: [
+        { label: "Rating", value: "T", note: "Teen" },
+        { label: "Category", value: "Card", note: "Mahjong, Hold'em" },
+        { label: "Players", value: "2–9", note: "Mahjong seats 4" },
+        { label: "Languages", value: "2", note: "English, Chinese" },
+        { label: "Join", value: "QR", note: "Or a room code" },
+      ],
+      screenshotSize: { width: 438, height: 779 },
+      screenshots: [
+        { src: "/products/tables-set/01-home.webp", alt: "Pick Mahjong or Texas Hold'em, open a table or try it alone" },
+        { src: "/products/tables-set/02-mahjong.webp", alt: "Your Mahjong hand on your phone" },
+        { src: "/products/tables-set/03-seats.webp", alt: "A room code and seats around the table" },
+        { src: "/products/tables-set/04-scorekeeper.webp", alt: "The Mahjong scorekeeper for a physical set" },
+        { src: "/products/tables-set/05-holdem.webp", alt: "A Texas Hold'em hand with blinds and bets" },
+      ],
+      intro: [
+        "Friends at the table, but no tiles or cards? Table's Set turns everyone's phone into their own hand.",
+        "Host Mahjong or Texas Hold'em, and friends join by scanning a QR code or typing a 4-character room code, even in a phone's web browser.",
+      ],
+      sections: [
+        {
+          title: "One table, every phone",
+          points: [
+            "Hands stay private on each phone, and the server does the shuffling.",
+            "Put an iPad or laptop in the middle as a shared table screen if you like.",
+          ],
+        },
+        {
+          title: "Mahjong",
+          points: [
+            "North American push-and-win rules, with tenpai hints and spoken calls.",
+            "A scorekeeper that works offline, for nights with a physical set.",
+          ],
+        },
+        {
+          title: "Texas Hold'em",
+          points: ["No-Limit Hold'em for 2 to 9 players, with blinds and side pots handled for you."],
+        },
+        {
+          title: "Good to know",
+          points: [
+            "Practice alone against computer players.",
+            "Chips are for fun only: they can't be bought, won as prizes or cashed out.",
+            "Play as a guest, or sign in to keep your name across devices. In English and Chinese.",
+          ],
+        },
+      ],
+      information: [
+        { label: "Provider", value: "LNF COMMERCE INC" },
+        { label: "Category", value: "Card" },
+        { label: "Compatibility", value: "Android · Web browser · iPhone coming soon" },
+        { label: "Languages", value: "English, Chinese" },
+        { label: "Content rating", value: "Teen (Simulated Gambling, Users Interact)" },
+        { label: "Price", value: "Free, no in-app purchases" },
+      ],
+    },
   },
 ];
 

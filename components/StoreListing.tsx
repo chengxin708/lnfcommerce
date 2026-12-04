@@ -10,6 +10,8 @@ import { ShareQrButton } from "@/components/ShareQrButton";
 // App Store–style product page: icon header with the store buttons, a facts strip,
 // a row of screenshots, the description in sections, and an information table.
 // Used for products that set `listing` in lib/products.ts; the rest keep the plain page.
+// A store with no public listing yet shows as a "Coming soon" slot (listing.comingSoon),
+// and a product with its own website gets a button for it, so a web-only product works too.
 
 const STORES = [
   { key: "appStore", small: "Download on the", big: "App Store" },
@@ -18,26 +20,57 @@ const STORES = [
 
 type StoreKey = (typeof STORES)[number]["key"];
 
-type Share = { url: string; qrSvg: string };
+type Share = { url: string; qrSvg: string; title?: string; note?: string };
+
+/** A store slot with no public listing yet: same size as a store button, greyed out, not a link. */
+function ComingSoonSlot({ big }: { big: string }) {
+  return (
+    <span
+      aria-label={`${big}: coming soon`}
+      className="inline-flex min-w-[9.5rem] flex-1 cursor-default flex-col rounded-xl border border-dashed border-line-strong px-5 py-2 leading-tight text-ink-3 sm:min-w-[10.5rem] sm:flex-none"
+    >
+      <span className="text-[11px]">Coming soon to the</span>
+      <span className="text-lg font-semibold tracking-tight">{big}</span>
+    </span>
+  );
+}
 
 /**
- * The store buttons, and under them "Share QR code": one code for any phone, to show a friend.
- * On a computer a click on a store button opens that store's link as a QR code (see StoreButton).
+ * The store buttons (and the website, if the product has one), and under them "Share QR code":
+ * one code for any phone, to show a friend. On a computer a click on a store button opens that
+ * store's link as a QR code (see StoreButton); the website button is a plain link.
  */
-function StoreButtons({ product, qr, share }: { product: Product; qr: Partial<Record<StoreKey, string>>; share: Share }) {
-  const stores = STORES.filter((s) => product.links[s.key]);
-  if (stores.length === 0) return null;
+function StoreButtons({ product, qr, share }: { product: Product & { listing: Listing }; qr: Partial<Record<StoreKey, string>>; share: Share }) {
+  const soon = product.listing.comingSoon ?? [];
+  const slots = STORES.filter((s) => product.links[s.key] || soon.includes(s.key));
+  if (slots.length === 0 && !product.website) return null;
   return (
     <div>
       <div className="flex flex-wrap gap-3">
-        {stores.map((s) => (
-          <StoreButton key={s.key} href={product.links[s.key]!} small={s.small} big={s.big} qrSvg={qr[s.key] ?? ""} />
-        ))}
+        {slots.map((s) =>
+          product.links[s.key] ? (
+            <StoreButton key={s.key} href={product.links[s.key]!} small={s.small} big={s.big} qrSvg={qr[s.key] ?? ""} />
+          ) : (
+            <ComingSoonSlot key={s.key} big={s.big} />
+          ),
+        )}
+        {product.website && <StoreButton href={product.website} small="Open in your" big="Browser" qrSvg="" />}
       </div>
       <div className="mt-3">
-        <ShareQrButton name={product.name} url={share.url} qrSvg={share.qrSvg} />
+        <ShareQrButton name={product.name} url={share.url} qrSvg={share.qrSvg} title={share.title} note={share.note} />
       </div>
     </div>
+  );
+}
+
+/** External links (a product's own policies) open in a new tab; the company pages stay on this site. */
+function PolicyLink({ href, children }: { href: string; children: string }) {
+  return href.startsWith("http") ? (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  ) : (
+    <Link href={href}>{children}</Link>
   );
 }
 
@@ -54,16 +87,35 @@ export async function StoreListing({ product }: { product: Product & { listing: 
     if (url) qr[s.key] = await QRCode.toString(url, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#1f2230", light: "#ffffff" } });
   }
   // One link for any phone (app/get/[slug]/route.ts sends each device to its own store).
-  const shareUrl = `${site.url}/get/${product.slug}`;
-  const share: Share = { url: shareUrl, qrSvg: await QRCode.toString(shareUrl, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#1f2230", light: "#ffffff" } }) };
+  // A product in no store yet shares its website instead.
+  const inStore = Boolean(product.links.appStore || product.links.googlePlay);
+  const shareUrl = inStore || !product.website ? `${site.url}/get/${product.slug}` : product.website;
+  const share: Share = {
+    url: shareUrl,
+    qrSvg: await QRCode.toString(shareUrl, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#1f2230", light: "#ffffff" } }),
+    ...(inStore
+      ? product.links.appStore && product.links.googlePlay
+        ? {}
+        : product.links.appStore
+          ? { note: "Opens the App Store on iPhone, and this page on other phones." }
+          : { note: "Opens Google Play on Android, and this page on other phones." }
+      : { title: "Scan to open it", note: "Opens the website in your phone's browser." }),
+  };
   const shot = listing.screenshotSize;
+  const landscape = shot.width > shot.height;
+  const platforms = [
+    product.links.appStore && "iOS",
+    product.links.googlePlay && "Android",
+    product.website && "Web",
+  ].filter(Boolean);
   const structured = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: product.name,
     description: product.description,
-    applicationCategory: "EducationalApplication",
-    operatingSystem: "iOS, Android",
+    applicationCategory: listing.schemaCategory ?? (product.kind === "game" ? "GameApplication" : "UtilitiesApplication"),
+    operatingSystem: platforms.join(", "),
+    ...(product.website ? { url: product.website } : {}),
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: { "@type": "Organization", name: site.legalName, url: site.url },
   };
@@ -129,7 +181,9 @@ export async function StoreListing({ product }: { product: Product & { listing: 
               height={shot.height}
               unoptimized
               loading={i < 3 ? "eager" : "lazy"}
-              className="h-[26rem] w-auto shrink-0 snap-start rounded-3xl border border-line shadow-card sm:h-[32rem]"
+              className={`w-auto shrink-0 snap-start border border-line shadow-card ${
+                landscape ? "h-[12rem] rounded-2xl sm:h-[20rem]" : "h-[26rem] rounded-3xl sm:h-[32rem]"
+              }`}
             />
           ))}
         </div>
@@ -164,8 +218,16 @@ export async function StoreListing({ product }: { product: Product & { listing: 
         <SectionTitle>App Privacy</SectionTitle>
         <div className={`${cardCls} mt-4 max-w-3xl p-5 text-[15px] leading-relaxed text-ink-2`}>
           <p>
-            {product.name} follows the <Link href="/privacy">{site.legalName} Privacy Policy</Link>. You do not need an
-            account to use it.
+            {product.privacyUrl ? (
+              <>
+                {product.name} has its own <PolicyLink href={product.privacyUrl}>Privacy Policy</PolicyLink>.
+              </>
+            ) : (
+              <>
+                {product.name} follows the <Link href="/privacy">{site.legalName} Privacy Policy</Link>.
+              </>
+            )}
+            {listing.account && <> {listing.account}</>}
           </p>
           {product.extraData && product.extraData.length > 0 && (
             <ul className="mt-3 space-y-2">
@@ -199,8 +261,8 @@ export async function StoreListing({ product }: { product: Product & { listing: 
         <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-2">
           Questions about {product.name}? Email{" "}
           <span className="select-all text-ink">{product.supportEmail ?? site.supportEmail}</span>. See also{" "}
-          <Link href="/support">Support</Link>, <Link href="/terms">Terms of Service</Link> and{" "}
-          <Link href="/delete-account">Delete your data</Link>.
+          <Link href="/support">Support</Link>, <PolicyLink href={product.termsUrl ?? "/terms"}>Terms of Service</PolicyLink>{" "}
+          and <PolicyLink href={product.deleteAccountUrl ?? "/delete-account"}>Delete your data</PolicyLink>.
         </p>
         <div className="mt-6">
           <StoreButtons product={product} qr={qr} share={share} />
