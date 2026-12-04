@@ -547,6 +547,7 @@ export const products: Product[] = [
       "Table's Set turns your phones into a full set of tiles, cards and play-for-fun chips when friends gather around a table. Host a 4-player Mahjong match or a 2-to-9-player Texas Hold'em table, let everyone scan a QR code or enter a 4-character room code to take their seat in the browser, and optionally place a tablet or TV in the middle as a shared table screen. Includes solo practice with computer players, a built-in hand and tenpai guide, spoken tile calls, optional peer-to-peer voice chat, and an offline scorekeeper for physical Mahjong sets. In English and Chinese. Free to play, with virtual chips that have no cash value.",
     status: "live",
     links: {
+      appStore: "https://apps.apple.com/app/id6837848686",
       googlePlay: "https://play.google.com/store/apps/details?id=com.lnfcommerce.tablesset",
     },
     packageName: "com.lnfcommerce.tablesset",
@@ -559,7 +560,6 @@ export const products: Product[] = [
     listing: {
       subtitle: "Mahjong and Hold'em around one table",
       price: "Free · No purchases",
-      comingSoon: ["appStore"],
       schemaCategory: "GameApplication",
       facts: [
         { label: "Rating", value: "T", note: "Teen" },
@@ -611,9 +611,9 @@ export const products: Product[] = [
       information: [
         { label: "Provider", value: "LNF COMMERCE INC" },
         { label: "Category", value: "Card" },
-        { label: "Compatibility", value: "Android · Web browser · iPhone coming soon" },
+        { label: "Compatibility", value: "iPhone and iPad with iOS 15 or later · Android · Web browser" },
         { label: "Languages", value: "English, Chinese" },
-        { label: "Content rating", value: "Teen (Simulated Gambling, Users Interact)" },
+        { label: "Content rating", value: "17+ on the App Store, Teen on Google Play (simulated gambling)" },
         { label: "Price", value: "Free, no in-app purchases" },
       ],
     },
