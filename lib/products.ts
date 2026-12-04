@@ -562,7 +562,7 @@ export const products: Product[] = [
       price: "Free · No purchases",
       schemaCategory: "GameApplication",
       facts: [
-        { label: "Rating", value: "T", note: "Teen" },
+        { label: "Age", value: "17+", note: "Years old" },
         { label: "Category", value: "Card", note: "Mahjong, Hold'em" },
         { label: "Players", value: "2–9", note: "Mahjong seats 4" },
         { label: "Languages", value: "2", note: "English, Chinese" },
