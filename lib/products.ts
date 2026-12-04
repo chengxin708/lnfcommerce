@@ -45,6 +45,20 @@ export type Listing = {
 
 export const products: Product[] = [
   {
+    slug: "my-screen-size-calculator",
+    icon: "/products/my-screen-size-calculator.png",
+    added: "2026-12-04",
+    name: "My Screen Size Calculator",
+    kind: "app",
+    tagline: "What size TV or monitor to buy for where you sit, and which model.",
+    description:
+      "My Screen Size Calculator is a free website that works out how big a TV or monitor should be for where you sit, then shows which models are worth buying at that size. Set your viewing distance and it gives the size from the viewing angles cinemas are built to. TVs are shown in three tiers (OLED and RGB Mini-LED, Mini-LED, regular 4K), each with its price today at Amazon, Best Buy, the maker's own store, Walmart and P.C. Richard, checked three times a day. Before you buy, it tells you whether the TV's feet fit your stand and what a wall mount needs. Monitors are ranked for your desk distance and what you do, with a check that a monitor arm can hold them. In English and Chinese. No account needed.",
+    status: "live",
+    links: {},
+    website: "https://www.myscreensizecalculator.com",
+    privacyUrl: "https://www.myscreensizecalculator.com/privacy",
+  },
+  {
     slug: "little-field-guide",
     icon: "/products/little-field-guide.png",
     added: "2026-11-27",
