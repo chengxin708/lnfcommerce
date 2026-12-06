@@ -141,11 +141,11 @@ export const products: Product[] = [
     slug: "little-field-guide",
     icon: "/products/little-field-guide.png",
     added: "2026-11-27",
-    name: "3D Encyclopedia of Everything",
+    name: "Little Field Guide: All in 3D",
     kind: "app",
     tagline: "From ants to aircraft carriers: 320+ animals and 49 vehicles in real-size 3D.",
     description:
-      "3D Encyclopedia of Everything (Little Field Guide) puts the world side by side at real size. Meet 320+ animals and 49 vehicles in detailed 3D: dinosaurs, dogs, ocean life, bugs and spiders, ships, planes, trains and diggers. Learn real facts about each one in nine languages, compare any two, and send a one-tap 3D parade to your TV. Free with ads, no account needed.",
+      "Little Field Guide puts the world side by side at real size. Meet 320+ animals and 49 vehicles in detailed 3D: dinosaurs, dogs, ocean life, bugs and spiders, ships, planes, trains and diggers. Learn real facts about each one in nine languages, compare any two, and send a one-tap 3D parade to your TV. Free with ads, no account needed.",
     status: "live",
     links: {
       appStore: "https://apps.apple.com/app/id6835717538",
@@ -184,7 +184,7 @@ export const products: Product[] = [
       ],
       intro: [
         "How big is a T. rex next to a rocket? A honeybee next to your finger? An aircraft carrier next to the Statue of Liberty?",
-        "3D Encyclopedia of Everything (Little Field Guide) puts the world side by side at real size. Meet 320+ animals and 49 vehicles in detailed 3D: dinosaurs, dogs, ocean life, bugs and spiders, ships, planes, trains and diggers. Learn real facts about each one, compare any two, then tap once to send a 3D parade to your TV.",
+        "Little Field Guide puts the world side by side at real size. Meet 320+ animals and 49 vehicles in detailed 3D: dinosaurs, dogs, ocean life, bugs and spiders, ships, planes, trains and diggers. Learn real facts about each one, compare any two, then tap once to send a 3D parade to your TV.",
       ],
       sections: [
         {
