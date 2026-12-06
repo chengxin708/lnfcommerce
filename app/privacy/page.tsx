@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <article className="wrap prose py-12">
       <h1>Privacy Policy</h1>
-      <p className="meta">Effective November 21, 2026</p>
+      <p className="meta">Effective December 4, 2026</p>
 
       <p>
         This policy explains what information {site.legalName} (&quot;we&quot;, &quot;us&quot;)
@@ -65,6 +65,17 @@ export default function PrivacyPage() {
           we can show how many people have favorited it. The install number is created by the app,
           is not linked to your name, account, device ID or advertising ID, and is deleted when you
           remove the app. We do not use it for advertising and do not share it.
+        </li>
+        <li>
+          <strong>Notifications (Little Field Guide):</strong> if you choose to turn on
+          notifications, the app sends an anonymous push token from Apple or Google, along with the
+          random install number, your chosen language, time zone offset, app version and
+          notification topic preferences, to our server so we can deliver only the updates and
+          reminders you opted into. It is not linked to your name, account, device hardware ID or
+          advertising ID, is never used for advertising, and is sent only through Apple Push
+          Notification service (APNs) or Firebase Cloud Messaging (FCM) to deliver the
+          notification. If you turn notifications off in Settings or uninstall the app, the token
+          stops being used and is removed from our server.
         </li>
         <li>
           Purchase and subscription records: what you bought, when, and the order ID from the

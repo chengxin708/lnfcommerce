@@ -154,6 +154,7 @@ export const products: Product[] = [
     packageName: "com.lnfcommerce.littlefieldguide",
     extraData: [
       "Favorites count: when you tap the heart on an animal, the app sends a random install number and the animal's ID to our server so we can show how many people have favorited it. The number is not linked to your name, account, device ID or advertising ID.",
+      "Notifications (optional): if you turn on notifications, the app sends an anonymous Apple or Google push token along with your random install number, chosen language, time zone offset, app version and notification topic choices to our server so we can send only the updates and reminders you opted into. It is not linked to your personal identity, is never used for advertising, and stops being used and is removed when you turn notifications off in Settings or uninstall the app.",
       "Ads: the free version shows ads through Google AdMob. A one-time purchase removes them.",
     ],
     listing: {
@@ -240,7 +241,7 @@ export const products: Product[] = [
           points: [
             "Free with ads; a single one-time purchase removes ads forever. Nothing else is locked.",
             "No account, no sign-in. Viewed models stay on your device for offline viewing.",
-            "Optional weekend reminder, off by default.",
+            "Optional notifications (new models, discovery picks, weekend reminders and announcements), off until you turn them on.",
             "Measurements follow mainstream published estimates; 3D models, reference art and narration were made with AI tools and curated by our team.",
           ],
         },
