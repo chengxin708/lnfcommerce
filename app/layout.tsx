@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { btnPrimary, navLink } from "@/components/ui";
 import { site } from "@/lib/site";
@@ -73,6 +74,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
 
         <main className="flex-1">{children}</main>
+
+        {/* Google Analytics (Google tag GTM-582MNJ8J, property "lnfcommerce.com" under the
+            "my screen size calculator" GA account of chengxin708@gmail.com): page views for every page. */}
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-582MNJ8J" strategy="afterInteractive" />
+        <Script id="google-tag" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
 
         <footer className="border-t border-line bg-panel">
           <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">

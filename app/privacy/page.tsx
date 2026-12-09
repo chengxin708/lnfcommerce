@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <article className="wrap prose py-12">
       <h1>Privacy Policy</h1>
-      <p className="meta">Effective December 4, 2026</p>
+      <p className="meta">Effective December 9, 2026</p>
 
       <p>
         This policy explains what information {site.legalName} (&quot;we&quot;, &quot;us&quot;)
@@ -94,6 +94,20 @@ export default function PrivacyPage() {
           Advertising identifiers collected by our advertising partners when ads are shown: the
           Android Advertising ID, and on iPhone and iPad the Identifier for Advertisers (IDFA), but
           only if you allow tracking when the app asks.
+        </li>
+        <li>
+          <strong>This website:</strong> we use Google Analytics to count visits to{" "}
+          {site.url.replace("https://", "")}: which pages are viewed, how visitors arrived, and
+          their approximate location, browser and device type. Google Analytics sets cookies to do
+          this. We use it only to understand how the website is used, not for advertising. See{" "}
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+            how Google uses this information
+          </a>
+          ; you can block it with the{" "}
+          <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">
+            Google Analytics opt-out browser add-on
+          </a>
+          .
         </li>
       </ul>
 
