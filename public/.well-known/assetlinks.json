@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.lnfcommerce.littlefieldguide",
+      "sha256_cert_fingerprints": ["69:24:E1:AB:67:CD:3F:54:E6:4B:DF:1C:1B:09:40:EC:15:01:CA:6C:48:F7:F7:64:7F:8B:2A:73:C5:19:E5:61"]
+    }
+  }
+]

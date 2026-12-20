@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["QLNN2MCF6H.com.lnfcommerce.littlefieldguide"],
+        "components": [{ "/": "/a/*", "comment": "Little Field Guide: open one subject (or section) in the app" }]
+      }
+    ]
+  }
+}
