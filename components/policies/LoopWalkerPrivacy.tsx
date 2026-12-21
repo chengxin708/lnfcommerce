@@ -81,7 +81,7 @@ export function LoopWalkerPrivacy() {
   return (
     <article className="wrap prose py-12">
       <h1>Loop Walker Privacy Policy</h1>
-      <p className="meta">Effective December 20, 2026</p>
+      <p className="meta">Effective December 21, 2026</p>
 
       <p>
         This policy explains what the Loop Walker app (&quot;Loop Walker: Dog Walks&quot;) collects,
@@ -146,8 +146,9 @@ export function LoopWalkerPrivacy() {
         </li>
         <li>
           <strong>Friends on the map</strong> is off until you pick a friend (Friends › ··· › Show
-          my walks on their map). While you walk, those friends see your display name, a drawn breed
-          picture and your position, sent about once a minute. Nothing is sent within 200 m (or your
+          my walks on their map). While you walk, those friends see your display name, the names and
+          drawn breed pictures of the pets on the walk (never photos) and your position, sent about
+          once a minute. Nothing is sent within 200 m (or your
           privacy zone, if larger) of home, the walk&apos;s start or its destination, or without a
           good GPS fix. The server keeps only your latest position. It expires after 3 minutes and
           is deleted when the walk ends, when you stop sharing with that friend, or when the
