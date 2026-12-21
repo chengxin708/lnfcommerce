@@ -619,6 +619,27 @@ export const products: Product[] = [
       ],
     },
   },
+  {
+    slug: "loop-walker",
+    icon: "/products/loop-walker.png",
+    added: "2026-12-20",
+    name: "Loop Walker",
+    kind: "app",
+    tagline: "A new loop from home on every walk, back around the time you chose.",
+    description:
+      "Loop Walker (Loop Walker: Dog Walks on the App Store) is a walking app for dogs and other pets. Every walk is a new loop from home that gets you back around the time you chose. It speaks the turns, so you can keep your phone in your pocket, and the plan adapts when you stop along the way.",
+    status: "coming-soon", // iOS and Android builds are in testing; no public store listing yet
+    links: {},
+    packageName: "com.lnfcommerce.loopwalker",
+    // Its policy is hosted on this site: app/apps/[slug]/privacy, components/policies/LoopWalkerPrivacy.tsx.
+    privacyUrl: "https://lnfcommerce.com/apps/loop-walker/privacy",
+    extraData: [
+      "Location: only during a walk you start, to plan the loop, give directions and record the route. Nothing runs in the background between walks.",
+      "Pets, walks, photos and places stay on your phone, and are shared with your household only if you sign in.",
+      "Friends on the map and dog park counting are off until you turn them on. Positions shown to friends are deleted when the walk ends, and dog park counts drop off after 90 seconds.",
+      "You can delete your account in the app: Settings › Delete account.",
+    ],
+  },
 ];
 
 export function productPath(p: Pick<Product, "kind" | "slug">) {
