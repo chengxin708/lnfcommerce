@@ -52,6 +52,156 @@ export type Listing = {
 
 export const products: Product[] = [
   {
+    slug: "v5-ink",
+    icon: "/products/v5-ink.png",
+    added: "2026-12-22",
+    name: "v5.ink",
+    kind: "app",
+    tagline: "Send a file in seconds: a short link and QR code, no account.",
+    description:
+      "v5.ink is a free website for handing a file to someone, or to your own other device. Choose a file and you get a short link and a QR code right away, before the upload has finished. Whoever opens the link can download the file, with no account or app. Files up to 1 GB, up to 20 in one link, and you can send text too. Links last 30 minutes without an account, 1 hour signed in and 1 day with Pro, and the files are deleted when the link ends. Scripts and AI agents can send files through its API and MCP server. In nine languages.",
+    status: "live",
+    links: {},
+    website: "https://v5.ink",
+    privacyUrl: "https://legal.v5.ink/privacy",
+    termsUrl: "https://legal.v5.ink/terms",
+    listing: {
+      subtitle: "Send large files by short link",
+      price: "Free · Pro $1.99 a month",
+      account: "You do not need an account to send or receive files.",
+      facts: [
+        { label: "Platform", value: "Web", note: "Any browser" },
+        { label: "File size", value: "1 GB", note: "Up to 20 files a link" },
+        { label: "Free link", value: "30 min", note: "Longer when signed in" },
+        { label: "Languages", value: "9", note: "English, Chinese and more" },
+        { label: "Account", value: "None", note: "No sign-in needed" },
+      ],
+      screenshotSize: { width: 485, height: 992 },
+      screenshots: [
+        { src: "/products/v5-ink/01.webp", alt: "Choose files or write text, and the link appears right away" },
+        { src: "/products/v5-ink/02.webp", alt: "Pricing: free without an account, Pro for links that last a day" },
+        { src: "/products/v5-ink/03.webp", alt: "API and MCP: send files from scripts and AI agents" },
+      ],
+      intro: [
+        "Need a photo from your phone on your laptop, or a PDF in a client's hands, right now?",
+        "Drop the file on v5.ink and you get a short link and a QR code before the upload is done. Type the link on the other device or scan the code, and download it there.",
+      ],
+      sections: [
+        {
+          title: "Send in seconds",
+          points: [
+            "Choose files, drop them anywhere on the page, or paste with Ctrl+V. Your link appears right away.",
+            "Short links like v5.ink/hi are easy to type on another device; the QR code opens it on a phone.",
+            "Write text or Markdown and share it as a link too.",
+          ],
+        },
+        {
+          title: "Private by default",
+          points: [
+            "Files are deleted when the link expires.",
+            "Signed in, you can add a password, update the files or delete the link early.",
+            "Images and videos are checked against known child sexual abuse material, and anyone can report a link.",
+          ],
+        },
+        {
+          title: "For developers and AI agents",
+          points: [
+            "An API and an MCP server send files and text and return a link, a QR code and the expiry time.",
+            "Links and limits are the same as on the website.",
+          ],
+        },
+        {
+          title: "Good to know",
+          points: [
+            "Sending and receiving files is free. Pro is $1.99 a month or $19.99 a year, and credits keep a link up to 365 days.",
+            "Without an account each file can be downloaded 3 times; signed in, there is no limit.",
+            "Install it as an app from the browser, and share files to it from your phone's share menu.",
+          ],
+        },
+      ],
+      information: [
+        { label: "Provider", value: "LNF COMMERCE INC" },
+        { label: "Category", value: "Utilities, Productivity" },
+        { label: "Compatibility", value: "Any modern web browser, on phone or computer" },
+        { label: "Languages", value: "English, Chinese (Simplified and Traditional), Japanese, Korean, Spanish, Portuguese, French, German" },
+        { label: "Price", value: "Free · Pro $1.99 a month or $19.99 a year" },
+        { label: "Account", value: "Optional" },
+      ],
+    },
+  },
+  {
+    slug: "ai-contest",
+    icon: "/products/ai-contest.png",
+    added: "2026-12-22",
+    name: "AI Contest",
+    kind: "app",
+    tagline: "AI competitions and hackathons you can still enter, sorted by deadline.",
+    description:
+      "AI Contest is a free website that lists the AI competitions, hackathons and Kaggle challenges open for entry worldwide, sorted by deadline. Each listing shows what it pays, when it closes in your time zone and who can enter, checked against the contest's official site and looked at again every day. Contests come from Kaggle, Devpost, Tianchi, DrivenData, Zindi and other platforms, and from organizers' own sites. Every listing has a brief you can paste into your AI chat, and AI assistants can read the list through its MCP server. In English, with a Chinese edition.",
+    status: "live",
+    links: {},
+    website: "https://aicontest.info",
+    privacyUrl: "https://aicontest.info/privacy/",
+    termsUrl: "https://aicontest.info/terms/",
+    listing: {
+      subtitle: "AI competitions, sorted by deadline",
+      price: "Free · Website, no download",
+      account: "You do not need an account to use it.",
+      facts: [
+        { label: "Platform", value: "Web", note: "Any browser" },
+        { label: "Checked", value: "Daily", note: "Against official sites" },
+        { label: "Sources", value: "19+", note: "Kaggle, Devpost and more" },
+        { label: "Languages", value: "2", note: "English, Chinese" },
+        { label: "Account", value: "None", note: "No sign-in" },
+      ],
+      screenshotSize: { width: 485, height: 992 },
+      screenshots: [
+        { src: "/products/ai-contest/01.webp", alt: "Open AI contests sorted by deadline, with their prize pools" },
+        { src: "/products/ai-contest/02.webp", alt: "A contest page: deadline in your time zone, time left and prize pool" },
+        { src: "/products/ai-contest/03.webp", alt: "Contests by topic, like AI agent competitions" },
+        { src: "/products/ai-contest/04.webp", alt: "Put every deadline in your calendar" },
+        { src: "/products/ai-contest/05.webp", alt: "Where the contests come from and what gets checked" },
+      ],
+      intro: [
+        "Looking for an AI competition or hackathon you can still enter?",
+        "AI Contest puts the open ones from all over the world in one place, sorted by deadline: what each pays, when it closes and who can enter, checked on its official site.",
+      ],
+      sections: [
+        {
+          title: "Every open contest, in one list",
+          points: [
+            "Sorted by deadline, shown in your time zone, with the time left.",
+            "Filter by topic (AI agents, LLMs, AI film, music, games, coding, robotics), by platform, or for students only.",
+            "New contests every week, and a deadline calendar for Google, Apple or Outlook.",
+          ],
+        },
+        {
+          title: "Checked before it goes up",
+          points: [
+            "Prize totals, currency and each place; credits and memberships don't count as cash.",
+            "Dates, eligibility and the organizer are checked against the official rules, and again every day.",
+            "Contests with entry fees, crypto-only prizes or unknown organizers are left out.",
+          ],
+        },
+        {
+          title: "Made to work with your AI",
+          points: [
+            "Every listing has a brief you can paste into your AI chat.",
+            "AI assistants can read every open contest through its free MCP server or llms.txt.",
+          ],
+        },
+      ],
+      information: [
+        { label: "Provider", value: "LNF COMMERCE INC" },
+        { label: "Category", value: "Reference, Education" },
+        { label: "Compatibility", value: "Any modern web browser, on phone or computer" },
+        { label: "Languages", value: "English, Chinese" },
+        { label: "Price", value: "Free" },
+        { label: "Account", value: "None needed" },
+      ],
+    },
+  },
+  {
     slug: "my-screen-size-calculator",
     icon: "/products/my-screen-size-calculator.png",
     added: "2026-12-04",

@@ -72,7 +72,7 @@ export default function Home() {
           <h2 id="apps-heading" className="mt-6 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Apps.
           </h2>
-          <p className="mt-2 text-ink-2">Practical tools for small businesses.</p>
+          <p className="mt-2 text-ink-2">Practical tools and websites for everyday work.</p>
           <div className="mt-8">
             <ProductList kind="app" />
           </div>
