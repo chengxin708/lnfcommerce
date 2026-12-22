@@ -31,10 +31,17 @@ export function staticParams(kind: Product["kind"]) {
 export function productMetadata(kind: Product["kind"], slug: string): Metadata {
   const product = find(kind, slug);
   if (!product) return {};
+  const image = product.shareImage ?? product.icon;
   return {
     title: product.name,
     description: product.tagline,
-    ...(product.icon ? { openGraph: { title: product.name, description: product.tagline, images: [product.icon] } } : {}),
+    ...(image
+      ? {
+          openGraph: { title: product.name, description: product.tagline, images: [image] },
+          // A wide share picture gets the large card on X; a square icon keeps the small one.
+          ...(product.shareImage ? { twitter: { card: "summary_large_image" as const, images: [image] } } : {}),
+        }
+      : {}),
   };
 }
 

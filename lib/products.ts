@@ -8,6 +8,8 @@ export type Product = {
   kind: "app" | "game";
   tagline: string;
   icon?: string; // square icon under /public, shown on the product cards
+  // Wide picture (e.g. the store feature graphic) shown when the page is shared; the icon otherwise.
+  shareImage?: string;
   added: string; // YYYY-MM-DD the product was first listed on this site
   description: string;
   status: "live" | "coming-soon";
@@ -57,6 +59,7 @@ const allProducts: Product[] = [
   {
     slug: "ant-pile",
     icon: "/products/ant-pile.png",
+    shareImage: "/products/ant-pile/share.jpg",
     added: "2026-12-22",
     name: "Ant Pile",
     kind: "game",
@@ -125,6 +128,7 @@ const allProducts: Product[] = [
   {
     slug: "anthill-generals",
     icon: "/products/anthill-generals.png",
+    shareImage: "/products/anthill-generals/share.jpg",
     added: "2026-12-22",
     name: "Anthill Generals: Ant War RTS", // Chinese name 蚁丘大作战; renamed from Anthill Wars before launch (another Play game uses that name)
     kind: "game",
