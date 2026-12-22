@@ -126,16 +126,16 @@ const allProducts: Product[] = [
     slug: "anthill-generals",
     icon: "/products/anthill-generals.png",
     added: "2026-12-22",
-    name: "Anthill Generals", // Chinese name 蚁丘大作战; renamed from Anthill Wars before launch (another Play game uses that name)
+    name: "Anthill Generals: Ant War RTS", // Chinese name 蚁丘大作战; renamed from Anthill Wars before launch (another Play game uses that name)
     kind: "game",
     tagline: "Command an ant army: take nests, raise a swarm, win the war.",
     description:
-      "Anthill Generals (Anthill Generals: Ant War RTS) is a real-time strategy game about tiny ants waging big wars. You are a crowned ant general: take nests, raise an ant army, lay siege and capture the enemy anthill to win. Pick one of 7 ant tribes and play skirmishes against 3 AI colonies, a 10-colony brawl, a roguelite expedition, 8 challenge levels, 3v3 and 5v5 team battles, or a room with friends. In English, Chinese and Russian. Free to play, contains ads.",
+      "Anthill Generals is a real-time strategy game about tiny ants waging big wars. You are a crowned ant general: take nests, raise an ant army, lay siege and capture the enemy anthill to win. Pick one of 7 ant tribes and play skirmishes against 3 AI colonies, a 10-colony brawl, a roguelite expedition, 8 challenge levels, 3v3 and 5v5 team battles, or a room with friends. In English, Chinese and Russian. Free to play, contains ads.",
     status: "coming-soon", // Google Play draft and iOS build ready; not submitted to either store yet
     links: {},
     packageName: "com.lnfcommerce.anthillwars", // kept from the old name
     listing: {
-      subtitle: "Ant War RTS",
+      subtitle: "Command an ant army",
       price: "Free · Contains ads",
       account: "You do not need an account to play.",
       schemaCategory: "GameApplication",
