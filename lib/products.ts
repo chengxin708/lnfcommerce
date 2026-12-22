@@ -30,6 +30,9 @@ export type Product = {
   // facts strip, screenshots, sectioned description, information table) instead of the
   // plain text page. Keep the facts in step with the live store listings.
   listing?: Listing;
+  // Set while the page is ready but must not go live (e.g. the name isn't final). A draft is left
+  // out of `products`, so it gets no page, no card and no policy link until this is removed.
+  draft?: boolean;
 };
 
 export type Listing = {
@@ -50,7 +53,163 @@ export type Listing = {
   schemaCategory?: string;
 };
 
-export const products: Product[] = [
+// Anthill Wars: the English name isn't final (another Play game uses it). Change the name and
+// slug here, then remove `draft: true` from its entry to put the page live.
+const ANTHILL_WARS = { name: "Anthill Wars", slug: "anthill-wars" };
+
+const allProducts: Product[] = [
+  {
+    slug: "ant-pile",
+    icon: "/products/ant-pile.png",
+    added: "2026-12-22",
+    name: "Ant Pile",
+    kind: "game",
+    tagline: "Clear the 3D bug jam: tap bugs out, match colors and load every ant.",
+    description:
+      "Ant Pile (Ant Pile: Color Bug Jam Puzzle) is a 3D color jam puzzle about a parking lot packed with chubby bugs and a long line of ants waiting for a ride. Tap a bug that has a clear way out and it scoots to a parking spot; ants of the same color climb aboard, and once it's full, off it goes. Clear the whole jam to win across 100 levels. No timer, one-finger controls, in English and Chinese. Free to play, contains ads.",
+    status: "coming-soon", // Google Play draft and iOS build ready; not submitted to either store yet
+    links: {},
+    packageName: "com.lnfcommerce.antpile",
+    listing: {
+      subtitle: "Color Bug Jam Puzzle",
+      price: "Free · Contains ads",
+      account: "You do not need an account to play.",
+      schemaCategory: "GameApplication",
+      comingSoon: ["googlePlay", "appStore"],
+      facts: [
+        { label: "Category", value: "Puzzle", note: "Color jam" },
+        { label: "Levels", value: "100", note: "Easy to crowded" },
+        { label: "Timer", value: "None", note: "Your own pace" },
+        { label: "Purchases", value: "None", note: "Free to play" },
+        { label: "Account", value: "None", note: "No sign-in" },
+      ],
+      screenshotSize: { width: 438, height: 779 },
+      screenshots: [
+        { src: "/products/ant-pile/01.webp", alt: "Total bug jam: a parking lot packed with ladybugs and caterpillars" },
+        { src: "/products/ant-pile/02.webp", alt: "Match the colors and ants hop aboard" },
+        { src: "/products/ant-pile/03.webp", alt: "100 levels of tiny traffic" },
+        { src: "/products/ant-pile/04.webp", alt: "One tap at a time: free the way out" },
+        { src: "/products/ant-pile/05.webp", alt: "All clear: the level is solved" },
+      ],
+      intro: [
+        "A parking lot packed with chubby bugs, and a long line of ants waiting for a ride!",
+        "Tap a bug that has a clear way out and it scoots over to a parking spot. Ants of the same color climb aboard, and once it's full, off it goes. Clear the whole traffic jam to win. Fill every spot with the wrong colors, and you're stuck!",
+      ],
+      sections: [
+        {
+          title: "How to play",
+          points: [
+            "Tap a bug to pull it out of the parking jam.",
+            "Match its color to the ants waiting in line.",
+            "Keep a parking spot open for the bug you need next.",
+            "Clear every bug to solve the puzzle.",
+          ],
+        },
+        {
+          title: "Why you'll like it",
+          points: [
+            "100 jam puzzle levels that start easy and get properly crowded.",
+            "Mystery bugs that hide their color and chained bugs that move in pairs.",
+            "Cute 3D ladybugs, caterpillars and jelly ants, with one-finger controls.",
+            "No timer: a relaxed logic puzzle you solve at your own pace.",
+            "Stuck? Get an extra parking spot, sweep the parked bugs away, or speed things up.",
+          ],
+        },
+      ],
+      information: [
+        { label: "Provider", value: "LNF COMMERCE INC" },
+        { label: "Category", value: "Games, Puzzle" },
+        { label: "Compatibility", value: "Android and iPhone, coming soon" },
+        { label: "Languages", value: "English, Chinese" },
+        { label: "Price", value: "Free, contains ads" },
+        { label: "In-app purchases", value: "None" },
+      ],
+    },
+  },
+  {
+    // Ready but not live until the English name is final: see ANTHILL_WARS above.
+    draft: true,
+    slug: ANTHILL_WARS.slug,
+    icon: "/products/anthill-wars.png",
+    added: "2026-12-22",
+    name: ANTHILL_WARS.name,
+    kind: "game",
+    tagline: "Lead a swarm of cute ants: take nests, breed troops, storm the enemy anthill.",
+    description: `${ANTHILL_WARS.name} is an ant strategy battle game. You are a crowned ant general leading a swarm of cute jelly ants: take nests, breed troops, lay siege and capture the enemy's home to win. Pick one of 7 ant tribes and play skirmishes against 3 AI colonies, a 10-colony brawl, a roguelite expedition, 8 challenge levels, 3v3 and 5v5 team battles, or a room with friends. In English, Chinese and Russian. Free to play, contains ads.`,
+    status: "coming-soon", // Google Play draft and iOS build ready; not submitted to either store yet
+    links: {},
+    packageName: "com.lnfcommerce.anthillwars", // stays the same if the name changes
+    listing: {
+      subtitle: "Ant strategy battles",
+      price: "Free · Contains ads",
+      account: "You do not need an account to play.",
+      schemaCategory: "GameApplication",
+      comingSoon: ["googlePlay", "appStore"],
+      facts: [
+        { label: "Category", value: "Strategy", note: "Ant battles" },
+        { label: "Tribes", value: "7", note: "Each with its strengths" },
+        { label: "Purchases", value: "None", note: "Free to play" },
+        { label: "Online", value: "5v5", note: "Or play with friends" },
+        { label: "Account", value: "None", note: "No sign-in" },
+      ],
+      screenshotSize: { width: 1043, height: 587 },
+      screenshots: [
+        { src: "/products/anthill-wars/01.webp", alt: "Lead the swarm: you are the ant general" },
+        { src: "/products/anthill-wars/02.webp", alt: "Take every nest and grow your colony" },
+        { src: "/products/anthill-wars/03.webp", alt: "Evolve mid-battle: pick one of three upgrades" },
+        { src: "/products/anthill-wars/04.webp", alt: "7 ant tribes: find your style" },
+        { src: "/products/anthill-wars/05.webp", alt: "Big team battles, 3v3 and 5v5" },
+      ],
+      intro: [
+        "Down in the grass and sand, tiny ants wage big wars.",
+        "You are a crowned ant general leading a swarm of cute jelly ants: take nests, breed troops, lay siege and capture the enemy's home to win!",
+      ],
+      sections: [
+        {
+          title: "General clash",
+          points: [
+            "Steer your general into battle while your troops charge ahead.",
+            "Tap a skill (Dash, Acid, Rally or Swarm) and it locks onto the enemy general.",
+            "Hunt monsters, collect sugar, buy gear and unlock new troops.",
+          ],
+        },
+        {
+          title: "Skirmish",
+          points: [
+            "You against 3 AI colonies on one map.",
+            "7 ant tribes, each with its own strengths.",
+            "Merge nests into advanced buildings, dig tunnels and ambush from the grass.",
+          ],
+        },
+        {
+          title: "More ways to play",
+          points: [
+            "Swarm: a 10-colony brawl.",
+            "Expedition: a roguelite run.",
+            "Challenges: 8 short levels, up to 3 stars each.",
+            "Quick Match: 3v3 and 5v5 team battles; AI players fill any empty seats.",
+            "Friends: share a room number and play together.",
+          ],
+        },
+        {
+          title: "Good to know",
+          points: [
+            "Easy one-thumb controls with real strategy underneath.",
+            "Unlock flags, badges and new looks for your colony.",
+            "Free to play, with ads. Optional rewarded videos unlock tribes or give revive coins.",
+          ],
+        },
+      ],
+      information: [
+        { label: "Provider", value: "LNF COMMERCE INC" },
+        { label: "Category", value: "Games, Strategy" },
+        { label: "Compatibility", value: "Android and iPhone, coming soon" },
+        { label: "Languages", value: "English, Chinese, Russian" },
+        { label: "Price", value: "Free, contains ads" },
+        { label: "In-app purchases", value: "None" },
+      ],
+    },
+  },
   {
     slug: "v5-ink",
     icon: "/products/v5-ink.png",
@@ -791,6 +950,9 @@ export const products: Product[] = [
     ],
   },
 ];
+
+/** Everything that is live on the site: drafts are left out. */
+export const products: Product[] = allProducts.filter((p) => !p.draft);
 
 export function productPath(p: Pick<Product, "kind" | "slug">) {
   return `/${p.kind === "game" ? "games" : "apps"}/${p.slug}`;
