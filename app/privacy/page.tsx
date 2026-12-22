@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <article className="wrap prose py-12">
       <h1>Privacy Policy</h1>
-      <p className="meta">Effective December 9, 2026</p>
+      <p className="meta">Effective December 22, 2026</p>
 
       <p>
         This policy explains what information {site.legalName} (&quot;we&quot;, &quot;us&quot;)
@@ -76,6 +76,12 @@ export default function PrivacyPage() {
           Notification service (APNs) or Firebase Cloud Messaging (FCM) to deliver the
           notification. If you turn notifications off in Settings or uninstall the app, the token
           stops being used and is removed from our server.
+        </li>
+        <li>
+          <strong>Online matches (Anthill Generals):</strong> when you play an online match, your
+          moves, your chosen colony and flag, and a random player number pass through a game server
+          so the other players can see them. Your internet address is used to keep the connection
+          and to stop abuse. There is no chat, and the game does not ask for your name.
         </li>
         <li>
           Purchase and subscription records: what you bought, when, and the order ID from the
