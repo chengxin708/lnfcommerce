@@ -53,10 +53,6 @@ export type Listing = {
   schemaCategory?: string;
 };
 
-// Anthill Wars: the English name isn't final (another Play game uses it). Change the name and
-// slug here, then remove `draft: true` from its entry to put the page live.
-const ANTHILL_WARS = { name: "Anthill Wars", slug: "anthill-wars" };
-
 const allProducts: Product[] = [
   {
     slug: "ant-pile",
@@ -127,20 +123,19 @@ const allProducts: Product[] = [
     },
   },
   {
-    // Ready but not live until the English name is final: see ANTHILL_WARS above.
-    draft: true,
-    slug: ANTHILL_WARS.slug,
-    icon: "/products/anthill-wars.png",
+    slug: "anthill-generals",
+    icon: "/products/anthill-generals.png",
     added: "2026-12-22",
-    name: ANTHILL_WARS.name,
+    name: "Anthill Generals", // Chinese name 蚁丘大作战; renamed from Anthill Wars before launch (another Play game uses that name)
     kind: "game",
-    tagline: "Lead a swarm of cute ants: take nests, breed troops, storm the enemy anthill.",
-    description: `${ANTHILL_WARS.name} is an ant strategy battle game. You are a crowned ant general leading a swarm of cute jelly ants: take nests, breed troops, lay siege and capture the enemy's home to win. Pick one of 7 ant tribes and play skirmishes against 3 AI colonies, a 10-colony brawl, a roguelite expedition, 8 challenge levels, 3v3 and 5v5 team battles, or a room with friends. In English, Chinese and Russian. Free to play, contains ads.`,
+    tagline: "Command an ant army: take nests, raise a swarm, win the war.",
+    description:
+      "Anthill Generals (Anthill Generals: Ant War RTS) is a real-time strategy game about tiny ants waging big wars. You are a crowned ant general: take nests, raise an ant army, lay siege and capture the enemy anthill to win. Pick one of 7 ant tribes and play skirmishes against 3 AI colonies, a 10-colony brawl, a roguelite expedition, 8 challenge levels, 3v3 and 5v5 team battles, or a room with friends. In English, Chinese and Russian. Free to play, contains ads.",
     status: "coming-soon", // Google Play draft and iOS build ready; not submitted to either store yet
     links: {},
-    packageName: "com.lnfcommerce.anthillwars", // stays the same if the name changes
+    packageName: "com.lnfcommerce.anthillwars", // kept from the old name
     listing: {
-      subtitle: "Ant strategy battles",
+      subtitle: "Ant War RTS",
       price: "Free · Contains ads",
       account: "You do not need an account to play.",
       schemaCategory: "GameApplication",
@@ -154,29 +149,29 @@ const allProducts: Product[] = [
       ],
       screenshotSize: { width: 1043, height: 587 },
       screenshots: [
-        { src: "/products/anthill-wars/01.webp", alt: "Lead the swarm: you are the ant general" },
-        { src: "/products/anthill-wars/02.webp", alt: "Take every nest and grow your colony" },
-        { src: "/products/anthill-wars/03.webp", alt: "Evolve mid-battle: pick one of three upgrades" },
-        { src: "/products/anthill-wars/04.webp", alt: "7 ant tribes: find your style" },
-        { src: "/products/anthill-wars/05.webp", alt: "Big team battles, 3v3 and 5v5" },
+        { src: "/products/anthill-generals/01.webp", alt: "Lead the swarm: you are the ant general" },
+        { src: "/products/anthill-generals/02.webp", alt: "Take every nest and grow your colony" },
+        { src: "/products/anthill-generals/03.webp", alt: "Evolve mid-battle: pick one of three upgrades" },
+        { src: "/products/anthill-generals/04.webp", alt: "7 ant tribes: find your style" },
+        { src: "/products/anthill-generals/05.webp", alt: "Big team battles, 3v3 and 5v5" },
       ],
       intro: [
-        "Down in the grass and sand, tiny ants wage big wars.",
-        "You are a crowned ant general leading a swarm of cute jelly ants: take nests, breed troops, lay siege and capture the enemy's home to win!",
+        "A real-time strategy game about tiny ants waging big wars.",
+        "You are a crowned ant general: take nests, raise an ant army, lay siege and capture the enemy anthill to win!",
       ],
       sections: [
         {
           title: "General clash",
           points: [
-            "Steer your general into battle while your troops charge ahead.",
+            "Steer your general into battle while your swarm charges ahead.",
             "Tap a skill (Dash, Acid, Rally or Swarm) and it locks onto the enemy general.",
             "Hunt monsters, collect sugar, buy gear and unlock new troops.",
           ],
         },
         {
-          title: "Skirmish",
+          title: "Skirmish: classic ant war RTS",
           points: [
-            "You against 3 AI colonies on one map.",
+            "You against 3 AI ant colonies on one map.",
             "7 ant tribes, each with its own strengths.",
             "Merge nests into advanced buildings, dig tunnels and ambush from the grass.",
           ],
@@ -195,6 +190,7 @@ const allProducts: Product[] = [
           title: "Good to know",
           points: [
             "Easy one-thumb controls with real strategy underneath.",
+            "Cute 3D ants, sandy battlefields and changing weather.",
             "Unlock flags, badges and new looks for your colony.",
             "Free to play, with ads. Optional rewarded videos unlock tribes or give revive coins.",
           ],
