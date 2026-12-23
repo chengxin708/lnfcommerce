@@ -774,6 +774,7 @@ const allProducts: Product[] = [
       "Timber Siege is a cozy action-defense game. Gather wood by day, repair your fence and build towers, then hold off waves of boars, wolves, bears, rhinos and rock monkeys until the sun comes up. Pick a hero, upgrade your lodge across ten levels, and play alone or with friends in online co-op. Free to play, no account needed.",
     status: "live",
     links: {
+      appStore: "https://apps.apple.com/app/id6828141710",
       googlePlay: "https://play.google.com/store/apps/details?id=com.lnfcommerce.timbersiege",
     },
     packageName: "com.lnfcommerce.timbersiege",
@@ -785,7 +786,6 @@ const allProducts: Product[] = [
     listing: {
       subtitle: "Chop by day, build towers, survive the night",
       price: "Free · Contains ads",
-      comingSoon: ["appStore"],
       account: "You do not need an account to play.",
       schemaCategory: "GameApplication",
       facts: [
@@ -843,8 +843,8 @@ const allProducts: Product[] = [
       information: [
         { label: "Provider", value: "LNF COMMERCE INC" },
         { label: "Category", value: "Strategy" },
-        { label: "Compatibility", value: "Android · iPhone coming soon" },
-        { label: "Content rating", value: "Everyone 10+ (Fantasy Violence, Users Interact)" },
+        { label: "Compatibility", value: "iPhone with iOS 15 or later · Android" },
+        { label: "Content rating", value: "9+ on the App Store, Everyone 10+ on Google Play (Fantasy Violence, Users Interact)" },
         { label: "Price", value: "Free" },
         { label: "Ads", value: "Yes, including optional rewarded ads" },
       ],
