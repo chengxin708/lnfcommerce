@@ -66,15 +66,17 @@ const allProducts: Product[] = [
     tagline: "Clear the 3D bug jam: tap bugs out, match colors and load every ant.",
     description:
       "Ant Pile (Ant Pile: Color Bug Jam Puzzle) is a 3D color jam puzzle about a parking lot packed with chubby bugs and a long line of ants waiting for a ride. Tap a bug that has a clear way out and it scoots to a parking spot; ants of the same color climb aboard, and once it's full, off it goes. Clear the whole jam to win across 100 levels. No timer, one-finger controls, in English and Chinese. Free to play, contains ads.",
-    status: "coming-soon", // Google Play draft and iOS build ready; not submitted to either store yet
-    links: {},
+    status: "live", // Google Play is live; the App Store listing is not public yet
+    links: {
+      googlePlay: "https://play.google.com/store/apps/details?id=com.lnfcommerce.antpile",
+    },
     packageName: "com.lnfcommerce.antpile",
     listing: {
       subtitle: "Color Bug Jam Puzzle",
       price: "Free · Contains ads",
       account: "You do not need an account to play.",
       schemaCategory: "GameApplication",
-      comingSoon: ["googlePlay", "appStore"],
+      comingSoon: ["appStore"],
       facts: [
         { label: "Category", value: "Puzzle", note: "Color jam" },
         { label: "Levels", value: "100", note: "Easy to crowded" },
@@ -118,7 +120,7 @@ const allProducts: Product[] = [
       information: [
         { label: "Provider", value: "LNF COMMERCE INC" },
         { label: "Category", value: "Games, Puzzle" },
-        { label: "Compatibility", value: "Android and iPhone, coming soon" },
+        { label: "Compatibility", value: "Android · iPhone coming soon" },
         { label: "Languages", value: "English, Chinese" },
         { label: "Price", value: "Free, contains ads" },
         { label: "In-app purchases", value: "None" },
@@ -135,15 +137,17 @@ const allProducts: Product[] = [
     tagline: "Command an ant army: take nests, raise a swarm, win the war.",
     description:
       "Anthill Generals is a real-time strategy game about tiny ants waging big wars. You are a crowned ant general: take nests, raise an ant army, lay siege and capture the enemy anthill to win. Pick one of 7 ant tribes and play skirmishes against 3 AI colonies, a 10-colony brawl, a roguelite expedition, 8 challenge levels, 3v3 and 5v5 team battles, or a room with friends. In English, Chinese and Russian. Free to play, contains ads.",
-    status: "coming-soon", // Google Play draft and iOS build ready; not submitted to either store yet
-    links: {},
+    status: "live", // Google Play is live; the App Store listing is not public yet
+    links: {
+      googlePlay: "https://play.google.com/store/apps/details?id=com.lnfcommerce.anthillwars",
+    },
     packageName: "com.lnfcommerce.anthillwars", // kept from the old name
     listing: {
       subtitle: "Command an ant army",
       price: "Free · Contains ads",
       account: "You do not need an account to play.",
       schemaCategory: "GameApplication",
-      comingSoon: ["googlePlay", "appStore"],
+      comingSoon: ["appStore"],
       facts: [
         { label: "Category", value: "Strategy", note: "Ant battles" },
         { label: "Tribes", value: "7", note: "Each with its strengths" },
@@ -203,7 +207,7 @@ const allProducts: Product[] = [
       information: [
         { label: "Provider", value: "LNF COMMERCE INC" },
         { label: "Category", value: "Games, Strategy" },
-        { label: "Compatibility", value: "Android and iPhone, coming soon" },
+        { label: "Compatibility", value: "Android · iPhone coming soon" },
         { label: "Languages", value: "English, Chinese, Russian" },
         { label: "Price", value: "Free, contains ads" },
         { label: "In-app purchases", value: "None" },
