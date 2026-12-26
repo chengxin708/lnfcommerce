@@ -454,7 +454,7 @@ const allProducts: Product[] = [
     slug: "little-field-guide",
     icon: "/products/little-field-guide.png",
     added: "2026-11-27",
-    name: "Little Field Guide: All in 3D",
+    name: "Little Field Guide:Learn in 3D",
     kind: "app",
     tagline: "From ants to aircraft carriers: 320+ animals and 49 vehicles in real-size 3D.",
     description:
